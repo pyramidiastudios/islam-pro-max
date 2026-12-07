@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>إسلام برو ماكس</title>
+<meta name="description" content="نظام واحد لحياتك: العبادة، الصحة، العملاء، المهام، الفلوس، و4 لوحات قياس.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1220'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle' fill='%23f5c451'%3E%E2%98%AA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1220;--card:#131c30;--card2:#1a2540;--tx:#e8edf7;--mut:#8b97b3;--gold:#f5c451;--grn:#3ddc97;--red:#ff6b6b;--blu:#5aa9ff;--bd:#25324f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;line-height:1.6;padding-bottom:84px}
+header{padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:22px;color:var(--gold)}h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+main{max-width:860px;margin:0 auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+.card h2{margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mut)}
+button,.btn{background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+button.pri{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+button.dan{color:var(--red)}button.sm{padding:3px 9px;font-size:13px}
+input,select,textarea{background:#0e1628;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font:inherit;max-width:100%}
+textarea{width:100%;min-height:70px}
+.chk{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;user-select:none}
+.chk i{width:22px;height:22px;border:2px solid var(--mut);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;flex:none}
+.chk.on{background:#12362b}.chk.on i{background:var(--grn);border-color:var(--grn);color:#052016}
+.bar{height:10px;background:#0e1628;border-radius:6px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--gold),var(--grn));width:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d1527ee;backdrop-filter:blur(8px);border-top:1px solid var(--bd);display:flex;overflow-x:auto;z-index:9}
+nav button{flex:1;min-width:64px;border:0;background:none;border-radius:0;padding:9px 4px;font-size:12px;color:var(--mut)}
+nav button b{display:block;font-size:19px;font-weight:400}nav button.on{color:var(--gold)}
+.mut{color:var(--mut);font-size:13px}.g{color:var(--grn)}.r{color:var(--red)}.y{color:var(--gold)}
+.item{background:var(--card2);border-radius:12px;padding:10px 12px;margin:6px 0}
+.item .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.done{opacity:.5;text-decoration:line-through}
+.charts{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:8px}
+.charts div{flex:1;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.lbl{display:flex;gap:3px;font-size:10px;color:var(--mut)}.lbl span{flex:1;text-align:center;overflow:hidden}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.on{background:var(--gold);color:#1a1405}
+.pill{font-size:11px;padding:1px 8px;border-radius:99px;background:#0e1628;border:1px solid var(--bd)}
+.hi{color:var(--red)}.mid{color:var(--gold)}.lo{color:var(--blu)}
+.quote{font-size:14px;color:var(--mut);text-align:center;padding:6px}
+@media(min-width:700px){body{padding-bottom:0}nav{position:static;max-width:860px;margin:6px auto;border:1px solid var(--bd);border-radius:14px}}
+</style>
+</head>
+<body>
+<header><h1>إسلام برو ماكس<small id="hdate"></small></h1><div class="row"><button onclick="backup()" class="sm">💾 نسخة احتياطية</button></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+"use strict";
+const KEY="islamProMax.v1";
+const PR=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+const AD=[["morning","أذكار الصباح"],["evening","أذكار المساء"],["sleep","أذكار النوم"]];
+const EXTRA=[["wird","الورد (قرآن)"],["duha","صلاة الضحى"],["witr","الوتر"]];
+const TABS=[["home","اليوم","🏠"],["deen","العبادة","🕌"],["health","الصحة","💪"],["clients","العملاء","🤝"],["tasks","المهام","✅"],["money","الفلوس","💰"],["dash","اللوحات","📊"]];
+const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const CATS=["أكل","مواصلات","فواتير","اشتراكات","شغل","عائلة","ترفيه","أخرى"];
+const QUOTES=["«أحب الأعمال إلى الله أدومها وإن قل»","«وفي ذلك فليتنافس المتنافسون»","«إن مع العسر يسرا»","«اعقلها وتوكل»","«ومن يتوكل على الله فهو حسبه»"];
+let S=load(),tab="home",dtab="daily",cur=null,editC=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days)return Object.assign(def(),s)}catch(e){}return def()}
+function def(){return{days:{},clients:[],tasks:[],tx:[],dues:[],set:{sadaqah:5,gymGoal:60,waterGoal:8,sleepGoal:7,cur:"ج"}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("المتصفح مش مخلي يحفظ البيانات (وضع خاص؟)")}}
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ds(new Date());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const num=v=>{v=String(v).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));const n=parseFloat(v);return isFinite(n)?n:0};
+const fm=n=>Math.round(n*100)/100+" "+S.set.cur;
+function day(k){k=k||today();return S.days[k]||(S.days[k]={p:{},a:{},x:{},ex:0,w:0,sl:0})}
+function peek(k){return S.days[k]||{p:{},a:{},x:{},ex:0,w:0,sl:0}}
+// score: share of daily habits done, 0..100
+function score(k){const d=peek(k);let t=0,n=0;
+ PR.forEach(([i])=>{n++;if(d.p[i])t++});AD.forEach(([i])=>{n++;if(d.a[i])t++});
+ n++;if(d.x.wird)t++;n++;if(d.ex>=S.set.gymGoal)t++;else t+=Math.min(1,d.ex/S.set.gymGoal)*0.999;
+ n++;t+=Math.min(1,d.w/S.set.waterGoal);n++;t+=Math.min(1,d.sl/S.set.sleepGoal);
+ return Math.round(t/n*100)}
+function tasksDoneOn(k){return S.tasks.filter(t=>t.done&&t.doneAt===k).length}
+function sumTx(a,b){let i=0,o=0,s=0;S.tx.forEach(t=>{if(t.d>=a&&t.d<=b){if(t.type==="in")i+=t.amt;else if(t.type==="out")o+=t.amt;else s+=t.amt}});return{i,o,s,net:i-o-s}}
+function render(){
+ $("#hdate").textContent=new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+ $("#nav").innerHTML=TABS.map(([k,n,e])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')"><b>${e}</b>${n}</button>`).join("");
+ $("#app").innerHTML=({home,deen,health,clients,tasks,money,dash})[tab]();
+}
+function go(t){tab=t;cur=null;editC=null;render();scrollTo(0,0)}
+function bar(p){return`<div class="bar"><div style="width:${p}%"></div></div>`}
+function chk(on,label,act){return`<div class="chk ${on?"on":""}" onclick="${act}"><i>${on?"✓":""}</i><span>${label}</span></div>`}
+function tg(g,i){const d=day();d[g][i]=!d[g][i];save();render()}
+function setv(f,v){day()[f]=Math.max(0,num(v));save();render()}
+function step(f,n){const d=day();d[f]=Math.max(0,Math.round((d[f]+n)*10)/10);save();render()}
+// ---------- HOME ----------
+function home(){
+ const k=today(),sc=score(k),d=peek(k);
+ const openT=S.tasks.filter(t=>!t.done).sort(pri).slice(0,5);
+ const m=sumTx(k.slice(0,8)+"01",k),dueN=S.dues.filter(x=>!x.paid&&x.due&&x.due<=ds(addD(new Date(),7))).length;
+ const pn=PR.filter(([i])=>d.p[i]).length;
+ return`<div class="card"><h2>لوحة اليوم</h2>${bar(sc)}<div class="row" style="justify-content:space-between;margin-top:6px"><b style="font-size:26px" class="y">${sc}%</b><span class="mut">إنجاز اليوم</span></div>
+ <div class="grid" style="margin-top:8px"><div class="stat"><b>${pn}/5</b><span>الصلوات</span></div><div class="stat"><b>${d.ex}</b><span>دقائق رياضة</span></div><div class="stat"><b>${d.w}/${S.set.waterGoal}</b><span>مياه</span></div><div class="stat"><b>${tasksDoneOn(k)}</b><span>مهام خلصت</span></div></div></div>
+ <div class="card"><h2>صلواتك دلوقتي</h2>${PR.map(([i,n])=>chk(d.p[i],n,`tg('p','${i}')`)).join("")}</div>
+ <div class="card"><h2>أهم المهام</h2>${openT.length?openT.map(taskRow).join(""):'<div class="mut">مفيش مهام مفتوحة. ارتاح 😌</div>'}<div class="row" style="margin-top:8px"><button onclick="go('tasks')">كل المهام</button></div></div>
+ <div class="card"><h2>الفلوس الشهر ده</h2><div class="grid"><div class="stat"><b class="g">${fm(m.i)}</b><span>دخل</span></div><div class="stat"><b class="r">${fm(m.o)}</b><span>مصروف</span></div><div class="stat"><b class="y">${fm(m.s)}</b><span>صدقة</span></div></div>${dueN?`<p class="y">⚠️ عندك ${dueN} مواعيد فلوس خلال أسبوع</p>`:""}</div>
+ <div class="quote">${QUOTES[new Date().getDate()%QUOTES.length]}</div>`}
+// ---------- DEEN ----------
+function deen(){const d=day();
+ return`<div class="card"><h2>🕌 الصلوات الخمس</h2>${PR.map(([i,n])=>chk(d.p[i],n,`tg('p','${i}')`)).join("")}</div>
+ <div class="card"><h2>📿 الأذكار</h2>${AD.map(([i,n])=>chk(d.a[i],n,`tg('a','${i}')`)).join("")}</div>
+ <div class="card"><h2>📖 نوافل وورد</h2>${EXTRA.map(([i,n])=>chk(d.x[i],n,`tg('x','${i}')`)).join("")}</div>
+ <div class="card"><h2>سلسلة الصلاة</h2>${streak()}</div>
+ <div class="card"><h2>آخر 14 يوم</h2>${miniChart(14,k=>PR.filter(([i])=>peek(k).p[i]).length/5*100)}</div>
+ <p class="mut">أوقات الصلاة تختلف حسب مدينتك. استخدم تطبيق الأذان اللي بتثق فيه، والنظام ده بيتابع التزامك.</p>`}
+function streak(){let n=0,k=new Date();if(!PR.every(([i])=>peek(ds(k)).p[i]))k=addD(k,-1);
+ while(PR.every(([i])=>peek(ds(k)).p[i])){n++;k=addD(k,-1)}return`<b class="y" style="font-size:24px">${n}</b> يوم متتالي بالصلوات الخمس كاملة`}
+// ---------- HEALTH ----------
+function health(){const d=day();
+ return`<div class="card"><h2>💪 الرياضة (هدف ${S.set.gymGoal} دقيقة)</h2>${bar(Math.min(100,d.ex/S.set.gymGoal*100))}<div class="row" style="margin-top:8px"><b>${d.ex} دقيقة</b>${[15,30,60].map(n=>`<button class="sm" onclick="step('ex',${n})">+${n}</button>`).join("")}<button class="sm dan" onclick="setv('ex',0)">صفّر</button></div></div>
+ <div class="card"><h2>💧 المياه (هدف ${S.set.waterGoal} أكواب)</h2>${bar(Math.min(100,d.w/S.set.waterGoal*100))}<div class="row" style="margin-top:8px"><b>${d.w} كوب</b><button class="sm" onclick="step('w',1)">+1</button><button class="sm" onclick="step('w',-1)">-1</button></div></div>
+ <div class="card"><h2>😴 النوم (هدف ${S.set.sleepGoal} ساعات)</h2><div class="row"><input type="number" step="0.5" min="0" max="24" value="${d.sl||""}" placeholder="ساعات نمت" onchange="setv('sl',this.value)"></div></div>
+ <div class="card"><h2>تمرين النهاردة</h2><textarea placeholder="اكتب تمرينك: عضلة، أوزان، تكرارات..." onchange="day().note=this.value;save()">${esc(d.note||"")}</textarea></div>
+ <div class="card"><h2>آخر 14 يوم (دقائق رياضة)</h2>${miniChart(14,k=>Math.min(100,peek(k).ex/S.set.gymGoal*100),k=>peek(k).ex)}</div>`}
+// ---------- CLIENTS ----------
+function clients(){
+ if(editC){const c=S.clients.find(x=>x.id===editC);if(c)return clientView(c)}
+ return`<div class="card"><h2>عميل جديد</h2><div class="row"><input id="cn" placeholder="اسم العميل"><input id="cf" type="number" placeholder="المبلغ المتفق عليه"><button class="pri" onclick="addClient()">إضافة</button></div></div>
+ ${S.clients.map(c=>{const o=openT(c.id),paid=S.tx.filter(t=>t.client===c.id&&t.type==="in").reduce((a,t)=>a+t.amt,0);
+ return`<div class="item" onclick="editC='${c.id}';render()" style="cursor:pointer"><div class="top"><b>${esc(c.name)}</b><span class="pill">${c.status==="done"?"خلص":c.status==="pause"?"واقف":"شغال"}</span></div><div class="mut">مهام مفتوحة: ${o} · مدفوع: ${fm(paid)}${c.fee?` من ${fm(c.fee)}`:""}</div></div>`}).join("")||'<div class="mut card">لسه مفيش عملاء.</div>'}`}
+function openT(id){return S.tasks.filter(t=>t.client===id&&!t.done).length}
+function addClient(){const n=$("#cn").value.trim();if(!n)return;S.clients.push({id:uid(),name:n,fee:num($("#cf").value),status:"active",phone:"",notes:"",log:[]});save();render()}
+function clientView(c){
+ const tk=S.tasks.filter(t=>t.client===c.id),pay=S.tx.filter(t=>t.client===c.id&&t.type==="in"),paid=pay.reduce((a,t)=>a+t.amt,0);
+ return`<div class="card"><div class="row"><button onclick="editC=null;render()">→ رجوع</button><h2 style="margin:0">${esc(c.name)}</h2></div>
+ <div class="row" style="margin-top:10px"><input value="${esc(c.phone)}" placeholder="رقم / تواصل" onchange="cset('${c.id}','phone',this.value)"><select onchange="cset('${c.id}','status',this.value)">${[["active","شغال"],["pause","واقف"],["done","خلص"]].map(([v,n])=>`<option value="${v}" ${c.status===v?"selected":""}>${n}</option>`).join("")}</select><input type="number" value="${c.fee||""}" placeholder="المبلغ المتفق" onchange="cset('${c.id}','fee',num(this.value))"></div>
+ <p class="mut">اتدفع ${fm(paid)}${c.fee?` · المتبقي ${fm(Math.max(0,c.fee-paid))}`:""}</p>
+ <textarea placeholder="ملاحظات العميل: طلباته، تفاصيله، سلاطته 😄" onchange="cset('${c.id}','notes',this.value)">${esc(c.notes)}</textarea></div>
+ <div class="card"><h2>سجل المتابعة</h2><div class="row"><input id="cl" placeholder="اتكلمنا في إيه؟" style="flex:1"><button onclick="addLog('${c.id}')">إضافة</button></div>${c.log.slice().reverse().map(l=>`<div class="item"><span class="mut">${l.d}</span><br>${esc(l.t)}</div>`).join("")}</div>
+ <div class="card"><h2>مهام العميل</h2><div class="row"><input id="ct" placeholder="مهمة جديدة" style="flex:1"><button onclick="addTask('${c.id}','ct')">إضافة</button></div>${tk.map(taskRow).join("")}</div>
+ <div class="card"><h2>دفعات العميل</h2>${pay.map(t=>`<div class="item">${t.d} · <b class="g">${fm(t.amt)}</b></div>`).join("")||'<div class="mut">مفيش دفعات. سجّلها من تبويب الفلوس واختار العميل.</div>'}</div>
+ <button class="dan" onclick="delClient('${c.id}')">حذف العميل</button>`}
+function cset(id,f,v){S.clients.find(c=>c.id===id)[f]=v;save();if(f==="status"||f==="fee")render()}
+function addLog(id){const t=$("#cl").value.trim();if(!t)return;S.clients.find(c=>c.id===id).log.push({d:today(),t});save();render()}
+function delClient(id){if(!confirm("متأكد؟ العميل ومهامه هيتمسحوا."))return;S.clients=S.clients.filter(c=>c.id!==id);S.tasks=S.tasks.filter(t=>t.client!==id);editC=null;save();render()}
+// ---------- TASKS ----------
+const PRI={h:["عاجل","hi",0],m:["مهم","mid",1],l:["عادي","lo",2]};
+function pri(a,b){return PRI[a.pri][2]-PRI[b.pri][2]||(a.due||"9").localeCompare(b.due||"9")}
+function taskRow(t){const cl=S.clients.find(c=>c.id===t.client);
+ return`<div class="item"><div class="top"><div class="${t.done?"done":""}"><span class="pill ${PRI[t.pri][1]}">${PRI[t.pri][0]}</span> ${esc(t.t)}${t.due?` <span class="mut">· ${t.due}</span>`:""}${cl?` <span class="mut">· ${esc(cl.name)}</span>`:""}</div><div class="row"><button class="sm" onclick="doneT('${t.id}')">${t.done?"↩":"✓"}</button><button class="sm dan" onclick="delT('${t.id}')">✕</button></div></div></div>`}
+function addTask(client,inp){const el=$("#"+(inp||"tt"));const t=el.value.trim();if(!t)return;
+ S.tasks.push({id:uid(),t,pri:client?"m":$("#tp").value,due:client?"":$("#td").value,done:false,client:client||""});save();render()}
+function doneT(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;t.doneAt=t.done?today():null;save();render()}
+function delT(id){S.tasks=S.tasks.filter(t=>t.id!==id);save();render()}
+function tasks(){const o=S.tasks.filter(t=>!t.done).sort(pri),d=S.tasks.filter(t=>t.done).slice(-15).reverse();
+ return`<div class="card"><h2>مهمة جديدة</h2><div class="row"><input id="tt" placeholder="إيه المطلوب؟" style="flex:1;min-width:160px"><select id="tp"><option value="h">عاجل</option><option value="m" selected>مهم</option><option value="l">عادي</option></select><input id="td" type="date"><button class="pri" onclick="addTask()">إضافة</button></div></div>
+ <div class="card"><h2>مفتوحة (${o.length})</h2>${o.map(taskRow).join("")||'<div class="mut">خلصت كل حاجة 🎉</div>'}</div>
+ <div class="card"><h2>خلصت</h2>${d.map(t=>taskRow(t)).join("")||'<div class="mut">لسه.</div>'}</div>`}
+// ---------- MONEY ----------
+function money(){const k=today(),m=sumTx(k.slice(0,8)+"01",k);
+ const dues=S.dues.slice().sort((a,b)=>(a.paid-b.paid)||(a.due||"9").localeCompare(b.due||"9"));
+ return`<div class="card"><h2>الشهر ده</h2><div class="grid"><div class="stat"><b class="g">${fm(m.i)}</b><span>دخل</span></div><div class="stat"><b class="r">${fm(m.o)}</b><span>مصروف</span></div><div class="stat"><b class="y">${fm(m.s)}</b><span>صدقة</span></div><div class="stat"><b>${fm(m.net)}</b><span>الصافي</span></div></div>
+ <p class="mut">الصدقة المقترحة من الدخل (${S.set.sadaqah}%): <b class="y">${fm(m.i*S.set.sadaqah/100)}</b> · اتدفع: ${fm(m.s)} · ${m.s>=m.i*S.set.sadaqah/100?"✅ مكتملة":"فاضل "+fm(m.i*S.set.sadaqah/100-m.s)}</p></div>
+ <div class="card"><h2>حركة جديدة</h2><div class="row"><select id="mt"><option value="in">دخل</option><option value="out">مصروف</option><option value="sad">صدقة 🤲</option></select><input id="ma" type="number" step="any" placeholder="المبلغ" style="width:110px"><select id="mc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select><select id="mcl"><option value="">بدون عميل</option>${S.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><input id="mn" placeholder="ملاحظة" style="flex:1;min-width:110px"><button class="pri" onclick="addTx()">حفظ</button></div></div>
+ <div class="card"><h2>فلوس مستحقة</h2><div class="row"><select id="dd"><option value="in">لي عند حد</option><option value="out">عليّ لحد</option></select><input id="dw" placeholder="مين؟" style="width:120px"><input id="da" type="number" placeholder="المبلغ" style="width:100px"><input id="dt" type="date"><button onclick="addDue()">إضافة</button></div>
+ ${dues.map(x=>`<div class="item"><div class="top"><div class="${x.paid?"done":""}"><b class="${x.dir==="in"?"g":"r"}">${x.dir==="in"?"لي":"عليّ"}</b> ${esc(x.who)} · ${fm(x.amt)}${x.due?` <span class="mut">· ${x.due}</span>`:""}</div><div class="row"><button class="sm" onclick="payDue('${x.id}')">${x.paid?"↩":"اتسدد"}</button><button class="sm dan" onclick="S.dues=S.dues.filter(d=>d.id!=='${x.id}');save();render()">✕</button></div></div></div>`).join("")}</div>
+ <div class="card"><h2>آخر الحركات</h2>${S.tx.slice(-20).reverse().map(t=>{const cl=S.clients.find(c=>c.id===t.client);return`<div class="item"><div class="top"><div><b class="${t.type==="in"?"g":t.type==="out"?"r":"y"}">${t.type==="in"?"+":"-"}${fm(t.amt)}</b> <span class="mut">${t.d} · ${t.type==="sad"?"صدقة":esc(t.cat)}${cl?" · "+esc(cl.name):""}${t.note?" · "+esc(t.note):""}</span></div><button class="sm dan" onclick="S.tx=S.tx.filter(x=>x.id!=='${t.id}');save();render()">✕</button></div></div>`}).join("")||'<div class="mut">مفيش حركات.</div>'}</div>
+ <div class="card"><h2>إعداد نسبة الصدقة</h2><div class="row"><input type="number" min="0" max="100" value="${S.set.sadaqah}" style="width:80px" onchange="S.set.sadaqah=num(this.value);save();render()"> % من الدخل · عملة: <input value="${esc(S.set.cur)}" style="width:70px" onchange="S.set.cur=this.value||'ج';save();render()"></div></div>`}
+function addTx(){const a=num($("#ma").value);if(a<=0)return;const type=$("#mt").value;
+ S.tx.push({id:uid(),d:today(),type,amt:a,cat:$("#mc").value,client:$("#mcl").value,note:$("#mn").value.trim()});save();render()}
+function addDue(){const a=num($("#da").value),w=$("#dw").value.trim();if(a<=0||!w)return;S.dues.push({id:uid(),dir:$("#dd").value,who:w,amt:a,due:$("#dt").value,paid:false});save();render()}
+function payDue(id){const x=S.dues.find(d=>d.id===id);x.paid=!x.paid;save();render()}
+// ---------- DASH ----------
+function miniChart(n,fn,lab){const ks=[];for(let i=n-1;i>=0;i--)ks.push(ds(addD(new Date(),-i)));
+ return`<div class="charts">${ks.map(k=>`<div style="height:${Math.max(2,fn(k))}%" title="${k}"></div>`).join("")}</div><div class="lbl">${ks.map(k=>`<span>${lab?lab(k):""||+k.slice(8)}</span>`).join("")}</div>`}
+function bars(vals,labels,fmt){const mx=Math.max(1,...vals);return`<div class="charts">${vals.map(v=>`<div style="height:${Math.max(2,v/mx*100)}%" title="${fmt?fmt(v):v}"></div>`).join("")}</div><div class="lbl">${labels.map(l=>`<span>${l}</span>`).join("")}</div>`}
+function dash(){
+ const t=`<div class="tabs card">${[["daily","يومية"],["weekly","أسبوعية"],["monthly","شهرية"],["yearly","سنوية"]].map(([k,n])=>`<button class="${dtab===k?"on":""}" onclick="dtab='${k}';render()">${n}</button>`).join("")}</div>`;
+ return t+({daily:dDaily,weekly:dWeekly,monthly:dMonthly,yearly:dYearly})[dtab]()}
+function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0}
+function range(n){const r=[];for(let i=n-1;i>=0;i--)r.push(ds(addD(new Date(),-i)));return r}
+function sums(ks){let pr=0,ex=0,tk=0;ks.forEach(k=>{pr+=PR.filter(([i])=>peek(k).p[i]).length;ex+=peek(k).ex;tk+=tasksDoneOn(k)});return{pr,ex,tk}}
+function dDaily(){const k=today(),d=peek(k),m=sumTx(k,k);
+ return`<div class="card"><h2>لوحة اليوم</h2>${bar(score(k))}<b class="y" style="font-size:28px">${score(k)}%</b>
+ <div class="grid" style="margin-top:8px"><div class="stat"><b>${PR.filter(([i])=>d.p[i]).length}/5</b><span>صلوات</span></div><div class="stat"><b>${AD.filter(([i])=>d.a[i]).length}/3</b><span>أذكار</span></div><div class="stat"><b>${d.ex}</b><span>دقائق رياضة</span></div><div class="stat"><b>${d.w}</b><span>مياه</span></div><div class="stat"><b>${d.sl}</b><span>ساعات نوم</span></div><div class="stat"><b>${tasksDoneOn(k)}</b><span>مهام</span></div><div class="stat"><b class="g">${fm(m.i)}</b><span>دخل</span></div><div class="stat"><b class="r">${fm(m.o)}</b><span>مصروف</span></div></div></div>
+ <div class="card"><h2>مهام متأخرة</h2>${S.tasks.filter(t=>!t.done&&t.due&&t.due<k).map(taskRow).join("")||'<div class="mut">مفيش 👌</div>'}</div>`}
+function dWeekly(){const ks=range(7),s=sums(ks),m=sumTx(ks[0],ks[6]);
+ const wd=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+ return`<div class="card"><h2>آخر 7 أيام</h2><b class="y" style="font-size:28px">${avg(ks.map(score))}%</b> <span class="mut">متوسط الإنجاز</span>${bars(ks.map(score),ks.map(k=>wd[new Date(k+"T12:00").getDay()]),v=>v+"%")}
+ <div class="grid" style="margin-top:10px"><div class="stat"><b>${s.pr}/35</b><span>صلوات</span></div><div class="stat"><b>${s.ex}</b><span>دقائق رياضة</span></div><div class="stat"><b>${s.tk}</b><span>مهام خلصت</span></div><div class="stat"><b class="g">${fm(m.i)}</b><span>دخل</span></div><div class="stat"><b class="r">${fm(m.o)}</b><span>مصروف</span></div><div class="stat"><b class="y">${fm(m.s)}</b><span>صدقة</span></div></div></div>`}
+function dMonthly(){const ks=range(30),s=sums(ks),m=sumTx(ks[0],ks[29]);const cats={};S.tx.filter(t=>t.type==="out"&&t.d>=ks[0]).forEach(t=>cats[t.cat]=(cats[t.cat]||0)+t.amt);
+ const byC={};S.tx.filter(t=>t.type==="in"&&t.client&&t.d>=ks[0]).forEach(t=>byC[t.client]=(byC[t.client]||0)+t.amt);
+ return`<div class="card"><h2>آخر 30 يوم</h2><b class="y" style="font-size:28px">${avg(ks.map(score))}%</b> <span class="mut">متوسط الإنجاز</span>${bars(ks.map(score),ks.map(k=>+k.slice(8)),v=>v+"%")}
+ <div class="grid" style="margin-top:10px"><div class="stat"><b>${s.pr}/150</b><span>صلوات</span></div><div class="stat"><b>${s.ex}</b><span>دقائق رياضة</span></div><div class="stat"><b>${s.tk}</b><span>مهام</span></div><div class="stat"><b>${fm(m.net)}</b><span>الصافي</span></div><div class="stat"><b class="y">${fm(m.s)}</b><span>صدقة</span></div></div></div>
+ <div class="card"><h2>المصروف حسب النوع</h2>${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="item"><div class="top"><span>${esc(c)}</span><b>${fm(v)}</b></div></div>`).join("")||'<div class="mut">مفيش.</div>'}</div>
+ <div class="card"><h2>دخل العملاء</h2>${Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([id,v])=>{const c=S.clients.find(x=>x.id===id);return`<div class="item"><div class="top"><span>${esc(c?c.name:"؟")}</span><b class="g">${fm(v)}</b></div></div>`}).join("")||'<div class="mut">مفيش.</div>'}</div>`}
+function dYearly(){const y=new Date().getFullYear(),sc=[],net=[];
+ for(let m=0;m<12;m++){const ks=Object.keys(S.days).filter(k=>k.startsWith(y+"-"+pad(m+1)));sc.push(avg(ks.map(score)));const a=y+"-"+pad(m+1)+"-01",b=y+"-"+pad(m+1)+"-31";net.push(Math.max(0,sumTx(a,b).net))}
+ const t=sumTx(y+"-01-01",y+"-12-31"),days=Object.keys(S.days).filter(k=>k.startsWith(y+"")),ks=days;
+ return`<div class="card"><h2>سنة ${y} · الإنجاز الشهري</h2>${bars(sc,MONTHS.map(m=>m.slice(0,3)),v=>v+"%")}<p class="mut">متوسط السنة: <b class="y">${avg(ks.map(score))}%</b> · أيام مسجّلة: ${days.length}</p></div>
+ <div class="card"><h2>الصافي الشهري</h2>${bars(net,MONTHS.map(m=>m.slice(0,3)),v=>fm(v))}
+ <div class="grid" style="margin-top:10px"><div class="stat"><b class="g">${fm(t.i)}</b><span>دخل السنة</span></div><div class="stat"><b class="r">${fm(t.o)}</b><span>مصروف</span></div><div class="stat"><b class="y">${fm(t.s)}</b><span>صدقة</span></div><div class="stat"><b>${S.tasks.filter(x=>x.done&&(x.doneAt||"").startsWith(y+"")).length}</b><span>مهام</span></div><div class="stat"><b>${S.clients.length}</b><span>عملاء</span></div></div></div>
+ <div class="card"><h2>بياناتك</h2><p class="mut">كل بياناتك محفوظة على جهازك فقط، ومحدش غيرك يشوفها. اعمل نسخة احتياطية من الزر فوق، ولو غيرت جهاز استعدها من هنا.</p><div class="row"><button onclick="backup()">💾 تنزيل نسخة</button><label class="btn">📂 استرجاع<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label><button class="dan" onclick="if(confirm('مسح كل البيانات؟')){S=def();save();render()}">مسح الكل</button></div></div>`}
+function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="islam-pro-max-"+today()+".json";a.click()}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!s.days)throw 0;S=Object.assign(def(),s);save();render();alert("تم الاسترجاع ✅")}catch(e){alert("الملف مش صالح")}};r.readAsText(f)}
+render();
+</script>
+</body>
+</html>
