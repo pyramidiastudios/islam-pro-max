@@ -38,7 +38,7 @@ const tools={
 };
 async function llm(){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:hist})});const j=await r.json();return j.choices[0].message.content}
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const text=q.value.trim();if(!text)return;q.value="";add("u",text);hist.push({role:"user",content:text});
- try{for(let i=0;i<4;i++){const out=await llm();let call=null;try{const m=out.match(/\{[\s\S]*\}/);if(m){const o=JSON.parse(m[0]);if(o.tool&&tools[o.tool])call=o}}catch(_){}
+ try{for(let i=0;i<4;i++){const out=await llm();let call=null;try{const m=out.match(/\{\s*"tool"[^{}]*\}/);if(m){const o=JSON.parse(m[0]);if(o.tool&&tools[o.tool])call=o}}catch(_){}
   if(!call){hist.push({role:"assistant",content:out});add("a",out);break}
   hist.push({role:"assistant",content:out});add("t","🔧 "+call.tool+": "+call.arg);const res=await tools[call.tool](String(call.arg||""));hist.push({role:"user",content:"TOOL RESULT: "+res})}}
  catch(err){add("t","خطأ: "+err.message)}};
